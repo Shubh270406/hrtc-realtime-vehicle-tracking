@@ -74,7 +74,7 @@ export default function AdminLogin() {
               <input
                 id="admin-passcode"
                 type="password"
-                placeholder="Enter passcode (default: hrtc@2025)"
+                placeholder="Enter passcode (default: HRTC@2025)"
                 value={adminPass}
                 onChange={e => setAdminPass(e.target.value)}
                 required

@@ -1,8 +1,13 @@
 {
-  "name": "p2",
+  "name": "hrtc-realtime-vehicle-tracking",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "HRTC Real-Time Vehicle Tracking System for Himachal Road Transport Corporation — Passenger live tracking, Driver/Conductor portals, and Admin Fleet Command.",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shubh270406/hrtc-realtime-vehicle-tracking.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -14,6 +19,8 @@
   },
   "dependencies": {
     "leaflet": "^1.9.4",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
     "react-leaflet": "^5.0.0",
     "react-router-dom": "^7.18.2"
   }

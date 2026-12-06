@@ -46,7 +46,6 @@ function RequireRole({ allowedRoles, fallbackPath = '/login', children }) {
  ================================================================ */
 function CitizenLayout() {
 const { t } = useLanguage();
-const { logout, role } = useAuth();
 const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
 return (
@@ -136,6 +135,7 @@ return (
 function AdminLayout() {
 const { t } = useLanguage();
 const { logout, session } = useAuth();
+const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
 return (
 <div className="admin-layout">
@@ -158,8 +158,46 @@ return (
       <LanguageToggle />
     </div>
 
-    <button className="mobile-nav-toggle" aria-label="Menu">Menu</button>
+    <button className="mobile-nav-toggle" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Menu">
+      {mobileNavOpen ? 'X' : 'Menu'}
+    </button>
   </header>
+
+  {mobileNavOpen && (
+    <>
+      <div className="mobile-nav-overlay" onClick={() => setMobileNavOpen(false)} />
+      <div className="mobile-nav-panel">
+        <NavLink to="/admin" end className="app-header__nav-link" onClick={() => setMobileNavOpen(false)}>
+          {t('dashboard')}
+        </NavLink>
+        <NavLink to="/admin/fleet" className="app-header__nav-link" onClick={() => setMobileNavOpen(false)}>
+          {t('navFleetMap')}
+        </NavLink>
+        <NavLink to="/admin/routes" className="app-header__nav-link" onClick={() => setMobileNavOpen(false)}>
+          {t('navRouteManager')}
+        </NavLink>
+        <NavLink to="/admin/reports" className="app-header__nav-link" onClick={() => setMobileNavOpen(false)}>
+          {t('navReports')}
+        </NavLink>
+        <NavLink to="/admin/alerts" className="app-header__nav-link" onClick={() => setMobileNavOpen(false)}>
+          {t('navAlerts')}
+        </NavLink>
+        <NavLink to="/admin/staff" className="app-header__nav-link" onClick={() => setMobileNavOpen(false)}>
+          Staff Directory & Locations
+        </NavLink>
+        <div style={{ marginTop: 'auto', padding: 'var(--space-3)', display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+          <LanguageToggle />
+          <button
+            className="app-header__nav-link"
+            onClick={() => { setMobileNavOpen(false); logout(); }}
+            style={{ border: '1px solid var(--color-border)', background: 'none', cursor: 'pointer', textAlign: 'left', font: 'inherit' }}
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </>
+  )}
 
   <div className="admin-body">
     <aside className="admin-sidebar">
@@ -215,11 +253,12 @@ return (
         <div className="app-header__subtitle">{session?.name} — {session?.busNumber}</div>
       </div>
     </Link>
-    <nav className="app-header__nav">
+    <div className="app-header__actions" style={{ marginLeft: 'auto' }}>
+      <LanguageToggle />
       <button className="app-header__nav-link" onClick={logout} style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit' }}>
          Logout
       </button>
-    </nav>
+    </div>
   </header>
   <main className="app-main">
     <Outlet />
@@ -245,11 +284,12 @@ return (
         <div className="app-header__subtitle">{session?.name} — {session?.busNumber}</div>
       </div>
     </Link>
-    <nav className="app-header__nav">
+    <div className="app-header__actions" style={{ marginLeft: 'auto' }}>
+      <LanguageToggle />
       <button className="app-header__nav-link" onClick={logout} style={{ border: 'none', background: 'none', cursor: 'pointer', color: 'inherit', font: 'inherit' }}>
          Logout
       </button>
-    </nav>
+    </div>
   </header>
   <main className="app-main">
     <Outlet />
